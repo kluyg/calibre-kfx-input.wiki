@@ -1,1 +1,1 @@
-# Scribe Notebook File format
+Kindle Scribe notebook files are binary files. They are stored on the Kindle Scribe filesystem in a hidden `.notebooks` folder. Inside `.notebooks` each notebook is a subfolder with a 36-character UUID name, e.g. `1850ba62-93b2-8d4a-2b29-ce734b002402`.
