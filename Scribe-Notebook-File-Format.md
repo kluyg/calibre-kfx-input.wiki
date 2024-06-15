@@ -14,3 +14,18 @@ Kindle Scribe notebook files are binary files. They are stored on the Kindle Scr
 * at 1024 bytes offset starts a section that seems to always start with bytes `FA 50 0A 5F 01`, section size is 1024 bytes
 * at 2048 bytes offset starts a section that is filled with zeroes, section size is 2048 bytes
 * at 4096 bytes offset starts a section with SQLite DB
+
+After removal of the `FA 50 0A 5F 01` section, the file can be opened by sqlite3:
+
+```
+{ dd bs=1024 count=1 ; dd bs=1024 skip=1 ; } </Users/strebkov/kindle_scribe/.notebooks/1850ba62-93b2-8d4a-2b29-ce734b002402/nbk >/Users/strebkov/kindle_scribe/converted_notebooks/1850ba62-93b2-8d4a-2b29-ce734b002402_nbk.sqlite3
+
+sqlite3 /Users/strebkov/kindle_scribe/converted_notebooks/1850ba62-93b2-8d4a-2b29-ce734b002402_nbk.sqlite3
+
+sqlite> .schema
+CREATE TABLE capabilities(key char(20), version smallint, primary key (key, version)) without rowid;
+CREATE TABLE fragments(id char(40), payload_type char(10), payload_value blob, primary key (id));
+CREATE TABLE fragment_properties(id char(40), key char(40), value char(40), primary key (id, key, value)) without rowid;
+CREATE TABLE local_delta_fragments(id char(40), payload_type char(10), payload_value blob, deleted smallint, primary key (id));
+CREATE TABLE local_action_fragments(action_id char(40), payload_type char(10), payload_value blob, primary key (action_id));
+```
