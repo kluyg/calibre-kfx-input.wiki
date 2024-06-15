@@ -2,4 +2,6 @@ Kindle Scribe notebook files are binary files. They are stored on the Kindle Scr
 * `nbk` - binary file that stores Kindle Scribe notebook
 * `nbk-journal` - empty binary file
 
-`nbk` file binary format is KFX - a proprietary format used by Amazon for Kindle ebooks. It's based on [Amazon ION](https://amazon-ion.github.io/ion-docs/index.html) data serialization format. KFX files have many specific formats, see https://wiki.mobileread.com/wiki/KFX. Kindle Scribe `nbk` files use KPF file format - KFX data is stored in a [SQL](https://wiki.mobileread.com/wiki/SQLite) database.
+`nbk` file binary format is KFX - a proprietary format used by Amazon for Kindle ebooks. It's based on [Amazon ION](https://amazon-ion.github.io/ion-docs/index.html) data serialization format. KFX files have many specific formats, see https://wiki.mobileread.com/wiki/KFX. Kindle Scribe `nbk` files use KPF file format - KFX data is stored in a [SQLite](https://wiki.mobileread.com/wiki/SQLite) database.
+
+`nbk` file first bytes are a signature specifying that the format: "SQLite format 3" followed by a `NULL` character (`\x00`)
