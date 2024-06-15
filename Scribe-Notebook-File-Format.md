@@ -1,3 +1,5 @@
 Kindle Scribe notebook files are binary files. They are stored on the Kindle Scribe filesystem in a hidden `.notebooks` folder. Inside `.notebooks` folder each notebook is a subfolder with a 36-character UUID name, e.g. `1850ba62-93b2-8d4a-2b29-ce734b002402`. Inside the UUID folder there are two files:
-* nbk - binary file that stores Kindle Scribe notebook
-* nbk-journal - empty binary file
+* `nbk` - binary file that stores Kindle Scribe notebook
+* `nbk-journal` - empty binary file
+
+`nbk` file binary format is KFX - a proprietary format used by Amazon for Kindle ebooks. It's based on [Amazon ION](https://amazon-ion.github.io/ion-docs/index.html) data serialization format.
