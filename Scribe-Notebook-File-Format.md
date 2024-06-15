@@ -4,4 +4,10 @@ Kindle Scribe notebook files are binary files. They are stored on the Kindle Scr
 
 `nbk` file binary format is KFX - a proprietary format used by Amazon for Kindle ebooks. It's based on [Amazon ION](https://amazon-ion.github.io/ion-docs/index.html) data serialization format. KFX files have many specific formats, see https://wiki.mobileread.com/wiki/KFX. Kindle Scribe `nbk` files use KPF file format - KFX data is stored in a [SQLite](https://wiki.mobileread.com/wiki/SQLite) database.
 
-`nbk` file first bytes are a signature specifying that the format: "SQLite format 3" followed by a `NULL` character (`\x00`)
+<img width="1831" alt="Hex View of an example nbk file" src="https://github.com/kluyg/calibre-kfx-input/assets/1544721/f61e32cf-f4d6-48c7-9872-023219d02695">
+
+<img width="1840" alt="Hex Compare between two example nbk files" src="https://github.com/kluyg/calibre-kfx-input/assets/1544721/9522a901-2c09-45e6-a2e3-d3aeb87f800f">
+
+`nbk` file structure:
+* first bytes are a signature specifying that the format: "SQLite format 3" followed by a `NULL` character (`\x00`)
+* at 1024 bytes offset from the beginning of the file starts fingerprint record that seems to always start with bytes `FA 50 0A 5F 01`
