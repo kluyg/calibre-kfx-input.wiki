@@ -6,7 +6,8 @@ Kindle Scribe notebook files are binary files. They are stored on the Kindle Scr
 
 <img width="1831" alt="Hex View of an example nbk file" src="https://github.com/kluyg/calibre-kfx-input/assets/1544721/f61e32cf-f4d6-48c7-9872-023219d02695">
 
-<img width="1840" alt="Hex Compare between two example nbk files" src="https://github.com/kluyg/calibre-kfx-input/assets/1544721/9522a901-2c09-45e6-a2e3-d3aeb87f800f">
+<img width="1840" alt="Hex Compare between two example nbk files" src="https://github.com/kluyg/calibre-kfx-input/assets/1544721/31766aa0-0857-41a1-a658-54256a1fc881">
+
 
 `nbk` file structure:
 * first bytes are a signature specifying that the format: "SQLite format 3" followed by a `NULL` character (`\x00`)
