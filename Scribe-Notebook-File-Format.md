@@ -29,3 +29,51 @@ CREATE TABLE fragment_properties(id char(40), key char(40), value char(40), prim
 CREATE TABLE local_delta_fragments(id char(40), payload_type char(10), payload_value blob, deleted smallint, primary key (id));
 CREATE TABLE local_action_fragments(action_id char(40), payload_type char(10), payload_value blob, primary key (action_id));
 ```
+
+Out of those 5 tables, only `local_delta_fragments` seems to have useful data:
+```
+sqlite> select * from capabilities ;
+db.delta_update|1
+db.schema|1
+sqlite> select * from fragments ;
+sqlite> select * from fragment_properties ;
+sqlite> select * from local_action_fragments ;
+sqlite> select * from local_delta_fragments  ;
+$ion_symbol_table|blob|�|0
+eidbucket_5|blob|�|0
+eidbucket_23|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw9|blob|�|0
+zxl0JYIquQ_yu1yd2nlYRTw5|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw3|blob|�|0
+zxl0JYIquQ_yu1yd2nlYRTw6|blob|�|0
+cxl0JYIquQ_yu1yd2nlYRTw1|blob|�|0
+eidbucket_6|blob|�|0
+eidbucket_55|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTwC|blob|�|0
+content_features|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw14|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw16|blob|�|0
+eidbucket_7|blob|�|0
+eidbucket_25|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw1J|blob|�|0
+cxl0JYIquQ_yu1yd2nlYRTw1E|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw19|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw1G|blob|�|0
+lxl0JYIquQ_yu1yd2nlYRTw1N|blob|�|0
+cxl0JYIquQ_yu1yd2nlYRTw1-spm|blob|�|0
+cxl0JYIquQ_yu1yd2nlYRTw12-spm|blob|�|0
+cxl0JYIquQ_yu1yd2nlYRTw1E-spm|blob|�|0
+zxl0JYIquQ_yu1yd2nlYRTw6-spm|blob|�|0
+zxl0JYIquQ_yu1yd2nlYRTw2G-spm|blob|�|0
+yj.section_pid_count_map|blob|�|0
+eidbucket_31|blob|�|0
+eidbucket_33|blob|�|0
+eidbucket_34|blob|�|0
+zxl0JYIquQ_yu1yd2nlYRTw2G|blob|�|0
+zxl0JYIquQ_yu1yd2nlYRTw2F|blob|�|0
+cxl0JYIquQ_yu1yd2nlYRTw12|blob|�|0
+metadata|blob|�|0
+book_metadata|blob|�|0
+document_data|blob|�|0
+book_navigation|blob|�|0
+```
