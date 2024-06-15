@@ -11,4 +11,6 @@ Kindle Scribe notebook files are binary files. They are stored on the Kindle Scr
 
 `nbk` file structure:
 * first bytes are a signature specifying that the format: "SQLite format 3" followed by a `NULL` character (`\x00`)
-* at 1024 bytes offset from the beginning of the file starts fingerprint record that seems to always start with bytes `FA 50 0A 5F 01`
+* at 1024 bytes offset starts a section that seems to always start with bytes `FA 50 0A 5F 01`, section size is 1024 bytes
+* at 2048 bytes offset starts a section that is filled with zeroes, section size is 2048 bytes
+* at 4096 bytes offset starts a section with SQLite DB
