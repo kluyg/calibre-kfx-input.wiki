@@ -166,3 +166,25 @@ I modified to
 		}
 	}
 ```
+
+With that I was able to read the other blobs like this:
+```
+	ionBytes = append(fragmentsMap["$ion_symbol_table"].PayloadValue, fragmentsMap[id].PayloadValue...)
+	r := ion.NewReader(bytes.NewReader(ionBytes))
+	var v interface{}
+	for {
+		err = ion.UnmarshalFrom(r, &v)
+		if err == ion.ErrNoInput {
+			break
+		}
+		log.Printf("unmarshal %s: %v", id, v)
+	}
+
+```
+
+For example:
+```
+2024/06/27 01:15:47 unmarshal metadata: map[LocalSID 169:[map[LocalSID 170:[0x14000012f60 0x14000012fa0 0x14000012fd0] LocalSID 178:{nil 351 nil}] map[LocalSID 170:[0x14000013060 0x140000130a0] LocalSID 178:0x14000013020]]]
+2024/06/27 01:15:47 unmarshal book_metadata: map[LocalSID 491:[map[LocalSID 258:[map[LocalSID 307:0x14000013650 LocalSID 492:0x14000013620]] LocalSID 495:0x140000135e0]]]
+2024/06/27 01:15:47 unmarshal document_data: map[LocalSID 169:[map[LocalSID 170:[0x14000013c00 0x14000013c40 0x14000013c70] LocalSID 178:{nil 351 nil}] map[LocalSID 170:[0x14000013d00 0x14000013d40] LocalSID 178:0x14000013cc0]] nmdl.template_id:0x14000013b90]
+```
