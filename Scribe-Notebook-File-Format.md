@@ -134,7 +134,7 @@ I modified to
 			if fieldName.Text != nil {
 				name = fieldName.Text
 			} else {
-				unknownName := fmt.Sprintf("LocalSID %d", fieldName.LocalSID)
+				unknownName := fmt.Sprintf("LocalSID_%d", fieldName.LocalSID)
 				name = &unknownName
 			}
 ```
@@ -184,7 +184,7 @@ With that I was able to read the other blobs like this:
 
 For example:
 ```
-2024/06/27 01:15:47 unmarshal metadata: map[LocalSID 169:[map[LocalSID 170:[0x14000012f60 0x14000012fa0 0x14000012fd0] LocalSID 178:{nil 351 nil}] map[LocalSID 170:[0x14000013060 0x140000130a0] LocalSID 178:0x14000013020]]]
-2024/06/27 01:15:47 unmarshal book_metadata: map[LocalSID 491:[map[LocalSID 258:[map[LocalSID 307:0x14000013650 LocalSID 492:0x14000013620]] LocalSID 495:0x140000135e0]]]
-2024/06/27 01:15:47 unmarshal document_data: map[LocalSID 169:[map[LocalSID 170:[0x14000013c00 0x14000013c40 0x14000013c70] LocalSID 178:{nil 351 nil}] map[LocalSID 170:[0x14000013d00 0x14000013d40] LocalSID 178:0x14000013cc0]] nmdl.template_id:0x14000013b90]
+2024/06/27 01:18:54 unmarshal metadata: map[LocalSID_169:[map[LocalSID_170:[0x14000112f30 0x14000112f70 0x14000112fa0] LocalSID_178:{nil 351 nil}] map[LocalSID_170:[0x14000113030 0x14000113070] LocalSID_178:0x14000112ff0]]]
+2024/06/27 01:18:54 unmarshal book_metadata: map[LocalSID_491:[map[LocalSID_258:[map[LocalSID_307:0x14000113620 LocalSID_492:0x140001135f0]] LocalSID_495:0x140001135b0]]]
+2024/06/27 01:18:54 unmarshal document_data: map[LocalSID_169:[map[LocalSID_170:[0x14000113bd0 0x14000113c10 0x14000113c40] LocalSID_178:{nil 351 nil}] map[LocalSID_170:[0x14000113cd0 0x14000113d10] LocalSID_178:0x14000113c90]] nmdl.template_id:0x14000113b60]
 ```
