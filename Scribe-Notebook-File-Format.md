@@ -78,7 +78,7 @@ document_data|blob|�|0
 book_navigation|blob|�|0
 ```
 
-The actual blobs can be decoded using e.g. github.com/amazon-ion/ion-go/ion library.
+The actual blobs can be decoded using e.g. http://github.com/amazon-ion/ion-go/ion library.
 
 The `$ion_symbol_table` blob contains [SymbolTable](https://pkg.go.dev/github.com/amzn/ion-go/ion#SymbolTable):
 ```
