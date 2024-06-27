@@ -140,6 +140,7 @@ I modified to
 ```
 I also had to modify `readBVM` method in `ion-go/ion/binaryreader.go`, the method doc comment says:
 > // ReadBVM reads a BVM, validates it, and resets the local symbol table.
+
 The `and resets the local symbol table` part was giving me trouble, so I got rid of that:
 
 https://github.com/amazon-ion/ion-go/blob/v1.5.0/ion/binaryreader.go#L285
