@@ -119,3 +119,49 @@ The `$ion_symbol_table` blob contains [SymbolTable](https://pkg.go.dev/github.co
 * nmdl.thickness_adjust_factor
 * nmdl.density_adjust_factor
 * nmdl.random_seed
+
+Using `$ion_symbol_table` we can decode the rest of the blobs, I had to modify the `ion-go/ion/unmarshal.go` slightly because by default it ignores the "unknown" fields, but since we don't have "YJ_symbols" shared symbol table, many fields will be "unknown" and will be ignored. We don't want that:
+
+https://github.com/amazon-ion/ion-go/blob/v1.5.0/ion/unmarshal.go#L234
+```
+		if fieldName != nil && fieldName.Text != nil {
+			name := fieldName.Text
+```
+I modified to
+```
+		if fieldName != nil {
+			var name *string
+			if fieldName.Text != nil {
+				name = fieldName.Text
+			} else {
+				unknownName := fmt.Sprintf("LocalSID %d", fieldName.LocalSID)
+				name = &unknownName
+			}
+```
+I also had to modify `readBVM` method in `ion-go/ion/binaryreader.go`, the method doc comment says:
+> // ReadBVM reads a BVM, validates it, and resets the local symbol table.
+The `and resets the local symbol table` part was giving me trouble, so I got rid of that:
+
+https://github.com/amazon-ion/ion-go/blob/v1.5.0/ion/binaryreader.go#L285
+```
+	switch major {
+	case 1:
+		switch minor {
+		case 0:
+			r.lst = V1SystemSymbolTable
+			return nil
+		}
+	}
+```
+I modified to
+```
+	case 1:
+		switch minor {
+		case 0:
+			if r.lst == nil {
+				r.lst = V1SystemSymbolTable
+			}
+			return nil
+		}
+	}
+```
