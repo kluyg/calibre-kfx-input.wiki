@@ -155,6 +155,7 @@ https://github.com/amazon-ion/ion-go/blob/v1.5.0/ion/binaryreader.go#L285
 ```
 I modified to
 ```
+	switch major {
 	case 1:
 		switch minor {
 		case 0:
