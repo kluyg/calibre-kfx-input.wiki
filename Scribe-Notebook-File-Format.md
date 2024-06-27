@@ -77,3 +77,46 @@ book_metadata|blob|�|0
 document_data|blob|�|0
 book_navigation|blob|�|0
 ```
+
+The actual blobs can be decoded using e.g. github.com/amazon-ion/ion-go/ion library.
+
+The `$ion_symbol_table` blob contains [SymbolTable](https://pkg.go.dev/github.com/amzn/ion-go/ion#SymbolTable):
+```
+        // Imports returns the symbol tables this table imports.
+	Imports() [][SharedSymbolTable](https://pkg.go.dev/github.com/amzn/ion-go/ion#SharedSymbolTable)
+	// Symbols returns the symbols this symbol table defines.
+	Symbols() [][string](https://pkg.go.dev/builtin#string)
+	// MaxID returns the maximum ID this symbol table defines.
+	MaxID() [uint64](https://pkg.go.dev/builtin#uint64)
+```
+
+`$ion_symbol_table` imports a single table `{name: "YJ_symbols", version: 10, maxID: 816}`. Unfortunately we don't have access to that shared symbol table, but knowing `maxID: 816` we can "fake" it - more on that later.
+
+`$ion_symbol_table` defines 27 symbols:
+* nmdl.type
+* nmdl.free_form
+* nmdl.stroke
+* nmdl.stroke_group
+* nmdl.color
+* nmdl.brush_type
+* nmdl.max_resolution_x
+* nmdl.max_resolution_y
+* nmdl.thickness
+* nmdl.canvas_width
+* nmdl.canvas_height
+* nmdl.normalized_ppi
+* nmdl.position_x
+* nmdl.position_y
+* nmdl.pressure
+* nmdl.tilt_x
+* nmdl.tilt_y
+* nmdl.num_points
+* nmdl.stroke_points
+* nmdl.stroke_bounds
+* nmdl.chunked
+* nmdl.chunk_threshold
+* nmdl.template_id
+* nmdl.template_type
+* nmdl.thickness_adjust_factor
+* nmdl.density_adjust_factor
+* nmdl.random_seed
