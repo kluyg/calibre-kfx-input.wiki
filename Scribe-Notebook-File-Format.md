@@ -81,16 +81,15 @@ book_navigation|blob|�|0
 The actual blobs can be decoded using e.g. http://github.com/amazon-ion/ion-go/ion library.
 
 The `$ion_symbol_table` blob contains [SymbolTable](https://pkg.go.dev/github.com/amzn/ion-go/ion#SymbolTable):
-```
-        // Imports returns the symbol tables this table imports.
-	Imports() [][SharedSymbolTable](https://pkg.go.dev/github.com/amzn/ion-go/ion#SharedSymbolTable)
-	// Symbols returns the symbols this symbol table defines.
-	Symbols() [][string](https://pkg.go.dev/builtin#string)
-	// MaxID returns the maximum ID this symbol table defines.
-	MaxID() [uint64](https://pkg.go.dev/builtin#uint64)
-```
+>       // Imports returns the symbol tables this table imports.\
+>	Imports() [][SharedSymbolTable](https://pkg.go.dev/github.com/amzn/ion-go/ion#SharedSymbolTable)\
+>	// Symbols returns the symbols this symbol table defines.\
+>	Symbols() [][string](https://pkg.go.dev/builtin#string)\
+>	// MaxID returns the maximum ID this symbol table defines.\
+>	MaxID() [uint64](https://pkg.go.dev/builtin#uint64)
 
-`$ion_symbol_table` imports a single table `{name: "YJ_symbols", version: 10, maxID: 816}`. Unfortunately we don't have access to that shared symbol table, but knowing `maxID: 816` we can "fake" it - more on that later.
+
+`$ion_symbol_table` imports a single shared symbol table `{name: "YJ_symbols", version: 10, maxID: 816}`. Unfortunately we don't have access to that shared symbol table, but knowing `maxID: 816` we can "fake" it - more on that later.
 
 `$ion_symbol_table` defines 27 symbols:
 * nmdl.type
